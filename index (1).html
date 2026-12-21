@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b2d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>رَشَاد — حياة على هُدى</title>
+<style>
+:root{--bg:#061f19;--panel:#0c3328;--panel2:#104333;--gold:#e7c879;--gold2:#f5dfa0;--text:#f6f2e7;--muted:#b9c9bf;--line:#285846;--green:#1b7655;--danger:#e6a09a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#14543d 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:none;min-height:100vh}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+.auth-card{width:min(100%,460px);background:linear-gradient(145deg,#104333,#092b22);border:1px solid #32644e;border-radius:28px;padding:30px;box-shadow:0 24px 70px #0007}
+.brand{text-align:center;margin-bottom:24px}.mark{width:76px;height:76px;margin:auto auto 12px;border:2px solid var(--gold);border-radius:24px;display:grid;place-items:center;color:var(--gold);font-size:36px;background:#0a392b}
+.brand h1{margin:0;color:var(--gold2);font-size:32px;letter-spacing:3px}.brand p{margin:8px 0 0;color:var(--muted)}
+h2{margin:0 0 8px;font-size:23px}.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 20px}
+.field{display:grid;gap:8px;margin:14px 0}.field label{font-size:14px;color:#e7e2d3}.field input,.field select{width:100%;padding:14px 15px;border-radius:13px;border:1px solid #386b54;background:#08271f;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:13px;padding:14px 18px;font-weight:bold}.primary{background:linear-gradient(110deg,#d8b65d,#f2dda0);color:#173328;width:100%;margin-top:10px}.secondary{background:#174936;color:var(--text);border:1px solid #3d755a}.link{background:none;border:0;color:var(--gold2);padding:10px 4px}.auth-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px}.notice{font-size:12px;color:#c5d4c9;line-height:1.7;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#061f19dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.topbrand{display:flex;align-items:center;gap:12px}.mini-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:22px}.topbrand strong{color:var(--gold2);font-size:20px}.topbrand small{display:block;color:var(--muted);font-size:11px}
+.user-area{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:240px 1fr;max-width:1440px;margin:auto;min-height:calc(100vh - 76px)}
+.sidebar{padding:24px 16px;border-left:1px solid var(--line);background:#08271f88}.navbtn{width:100%;text-align:right;border:0;background:transparent;color:#c6d5cb;padding:14px;border-radius:12px;margin:3px 0}.navbtn.active,.navbtn:hover{background:#174936;color:var(--gold2)}
+main{padding:30px;max-width:1100px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.welcome h2{font-size:28px;color:var(--gold2)}.welcome p{color:var(--muted);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#104333,#0a2d23);border:1px solid var(--line);border-radius:19px;padding:20px}.card h3{margin:0 0 12px;font-size:16px}.metric{font-size:30px;color:var(--gold2);font-weight:bold}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.progress{height:8px;background:#214b3a;border-radius:20px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:var(--gold);width:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 20px}.section-head h2{color:var(--gold2)}
+.task-form{display:flex;gap:10px;margin-bottom:18px}.task-form input{flex:1;min-width:0;padding:13px;border-radius:12px;border:1px solid #386b54;background:#08271f;color:white}.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task input{accent-color:#d9b75e;width:18px;height:18px}.task.done span{text-decoration:line-through;color:#8ca99a}.pill{font-size:12px;color:var(--gold2);border:1px solid #806b39;border-radius:30px;padding:5px 10px}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.prayer{padding:16px 8px;text-align:center;background:#0b3025;border:1px solid var(--line);border-radius:14px}.prayer input{display:block;margin:12px auto 0;accent-color:var(--gold);width:18px;height:18px}.book{display:flex;align-items:center;gap:16px}.book-icon{font-size:32px;color:var(--gold)}
+.onboard{max-width:600px;margin:30px auto}.onboard .card{padding:26px}
+.reminder-verse{font-size:21px;line-height:2;color:var(--gold2);text-align:center}
+.reminder-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reminder-block{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;line-height:1.9}
+.archive-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.archive-item:last-child{border-bottom:0}
+.toast{position:fixed;bottom:20px;left:20px;background:#174936;border:1px solid var(--gold);padding:12px 18px;border-radius:12px;display:none;z-index:20}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;padding:8px;border-left:0;border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:4}.navbtn{white-space:nowrap;width:auto;margin:0 3px;padding:11px 13px}.grid{grid-template-columns:repeat(2,1fr)}main{padding:20px 15px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.prayers{grid-template-columns:repeat(2,1fr)}.topbar{padding:0 14px}.user-area #userName{display:none}.auth-card{padding:23px}.welcome h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+  <section class="auth-card">
+    <div class="brand"><div class="mark">۞</div><h1>رَشَاد</h1><p>RASHAD · حياة على هُدى</p></div>
+    <div id="loginView">
+      <h2>مرحباً بعودتك</h2><p class="sub">ابدأ يومك بخطوة تقرّبك من الله.</p>
+      <div class="field"><label for="loginEmail">البريد الإلكتروني</label><input id="loginEmail" type="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="loginPass">كلمة المرور</label><input id="loginPass" type="password" placeholder="••••••••"></div>
+      <button class="btn primary" onclick="login()">دخول</button>
+      <div class="auth-foot"><button class="link" onclick="showAuth('signup')">إنشاء حساب جديد</button><button class="link" onclick="demoLogin()">تجربة التطبيق</button></div>
+    </div>
+    <div id="signupView" style="display:none">
+      <h2>إنشاء حساب</h2><p class="sub">خلّينا نتعرّفوا عليك باش نهيّئولك تجربة تناسب يومك.</p>
+      <div class="field"><label>الاسم</label><input id="signupName" placeholder="اسمك"></div>
+      <div class="field"><label>البريد الإلكتروني</label><input id="signupEmail" type="email" placeholder="name@example.com"></div>
+      <div class="field"><label>كلمة المرور</label><input id="signupPass" type="password" placeholder="6 أحرف على الأقل"></div>
+      <button class="btn primary" onclick="signup()">متابعة</button>
+      <div class="auth-foot"><button class="link" onclick="showAuth('login')">عندي حساب</button></div>
+    </div>
+    <p class="notice">نسخة تجريبية: بيانات الحساب والمهام تُحفظ محلياً على هذا الجهاز فقط. تسجيل الدخول الحقيقي والمزامنة يتطلبان ربط Firebase.</p>
+  </section>
+</div>
+<div id="app" class="app">
+<header class="topbar"><div class="topbrand"><div class="mini-mark">۞</div><div><strong>رَشَاد</strong><small>حياة على هُدى</small></div></div><div class="user-area"><span id="userName">مرحباً</span><button class="link" onclick="logout()">خروج</button></div></header>
+<div class="layout">
+<nav class="sidebar">
+<button class="navbtn active" data-page="home" onclick="navigate('home',this)">⌂ الرئيسية</button>
+<button class="navbtn" data-page="tasks" onclick="navigate('tasks',this)">☑ مهامي</button>
+<button class="navbtn" data-page="prayer" onclick="navigate('prayer',this)">◷ عباداتي</button>
+<button class="navbtn" data-page="quran" onclick="navigate('quran',this)">۞ القرآن</button>
+<button class="navbtn" data-page="learn" onclick="navigate('learn',this)">✧ تعلّم</button>
+<button class="navbtn" data-page="reminderArchive" onclick="navigate('reminderArchive',this)">◷ أرشيف التذكيرات</button>
+<button class="navbtn" data-page="profile" onclick="navigate('profile',this)">⚙ حسابي</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="welcome"><div><h2 id="greeting">السلام عليكم</h2><p>كل يوم فرصة جديدة للخير. ابدأ بما تستطيع، وداوم على القليل.</p></div><span class="pill" id="today"></span></div>
+<div class="grid">
+<div class="card"><h3>إنجاز مهام اليوم</h3><div class="metric" id="taskMetric">0/0</div><div class="muted">مهام مكتملة</div><div class="progress"><span id="taskProgress"></span></div></div>
+<div class="card"><h3>الصلوات المسجّلة</h3><div class="metric" id="prayerMetric">0/5</div><div class="muted">تابع صلواتك اليوم</div><div class="progress"><span id="prayerProgress"></span></div></div>
+<div class="card"><h3>خطوة اليوم</h3><div class="metric">١٪</div><div class="muted">التغيير يبدأ بخطوة صغيرة ثابتة.</div></div>
+</div>
+<div id="dailyReminderCard" class="card" style="margin-top:16px"></div>
+<div class="card" style="margin-top:16px"><h3>مهامك القادمة</h3><div id="homeTasks" class="muted">ما عندكش مهام بعد. أضف أول مهمة من قسم «مهامي».</div></div>
+</section>
+<section id="reminderArchive" class="page">
+<div class="section-head"><div><h2>أرشيف التذكيرات</h2><p class="muted">كل تذكير سابق محفوظ بتاريخِه. فتح تذكير قديم لا يغيّر تذكير اليوم.</p></div></div>
+<div class="card"><div id="reminderArchiveList"></div></div>
+<div id="archivedReminderDetail" class="card" style="display:none;margin-top:16px"></div>
+</section>
+<section id="tasks" class="page">
+<div class="section-head"><div><h2>مهامي اليومية</h2><p class="muted">نظّم يومك بنيّة طيبة وخطوات واقعية.</p></div><span class="pill">قائمة اليوم</span></div>
+<div class="card"><form class="task-form" onsubmit="addTask(event)"><input id="taskInput" placeholder="شنوّة تحب تعمل اليوم؟" required><button class="btn primary" style="width:auto;margin:0">إضافة</button></form><div id="taskList"></div></div>
+</section>
+<section id="prayer" class="page">
+<div class="section-head"><div><h2>متابعة العبادات</h2><p class="muted">استعملها للتذكير والمتابعة، موش للحكم على روحك.</p></div></div>
+<div class="card"><h3>الصلوات الخمس</h3><div class="prayers" id="prayerList"></div><p class="muted" style="margin-top:16px">إذا فاتتك صلاة، ارجع للي بعدها. وإذا عندك سؤال فقهي، اسأل إماماً موثوقاً.</p></div>
+<div class="card" style="margin-top:16px"><h3>ورد القرآن</h3><div class="field"><label>قراءة اليوم (بالصفحات)</label><input id="quranPages" type="number" min="0" max="604" value="0" onchange="savePages()"></div><p class="muted">ابدأ بالقليل الذي تستطيع المحافظة عليه.</p></div>
+</section>
+<section id="quran" class="page">
+<div class="section-head"><div><h2>القرآن الكريم</h2><p class="muted">اقرأ من المصحف، واختر السورة التي تريدها.</p></div><span class="pill">114 سورة</span></div>
+<div class="card">
+  <div class="field"><label for="surahSelect">اختيار السورة</label><select id="surahSelect" onchange="loadSurah(this.value)"><option value="">جاري تحميل السور...</option></select></div>
+  <div class="card" style="background:#092b22;margin-top:12px">
+    <h3 style="margin-top:0">التنقّل حسب صفحات المصحف</h3>
+    <p class="muted">المصحف المدني: 604 صفحات</p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="btn secondary" style="width:auto" onclick="changeMushafPage(-1)">الصفحة السابقة</button>
+      <input id="mushafPage" type="number" min="1" max="604" value="1" aria-label="رقم صفحة المصحف" style="max-width:100px">
+      <button class="btn secondary" style="width:auto" onclick="goMushafPage()">اذهب</button>
+      <button class="btn secondary" style="width:auto" onclick="changeMushafPage(1)">الصفحة التالية</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px">
+    <button class="btn secondary" style="width:auto" onclick="changeSurah(-1)">السورة السابقة</button>
+    <a id="openSurahSource" class="btn secondary" style="width:auto;text-decoration:none;display:inline-flex;align-items:center" href="https://surahquran.com/1.html" target="_blank" rel="noopener">فتح السورة على المصدر</a>
+    <button class="btn secondary" style="width:auto" onclick="changeSurah(1)">السورة التالية</button>
+  </div>
+  <div id="quranStatus" class="muted" style="margin-top:12px">يتم تحميل فهرس السور من مصدر القرآن.</div>
+  <iframe id="surahQuranFrame" title="المصحف الشريف من موقع سورة قرآن" src="https://surahquran.com/1.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:780px;border:1px solid rgba(201,170,94,.35);border-radius:16px;background:#fff;margin-top:14px"></iframe>
+  <div id="quranText" class="quran-text" style="display:none;margin-top:18px;line-height:2.5;font-size:24px;text-align:justify"></div>
+  <p class="muted" style="font-size:12px;margin-top:8px">قراءة السور تتم عبر صفحات موقع سورة قرآن داخل التطبيق. إذا لم يظهر المحتوى داخل الإطار، استعمل زر «فتح السورة على المصدر».</p>
+  <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap">
+    <button class="btn primary" style="width:auto;margin:0" onclick="saveQuranPosition()">حفظ موضع القراءة</button>
+  </div>
+  <p id="savedQuran" class="muted" style="margin-top:12px"></p>
+  <p class="muted" style="font-size:12px">مصدر قراءة السور: موقع سورة قرآن (surahquran.com)، ويعرض النص بالرسم العثماني وروايات متعددة. يلزم اتصال بالإنترنت.</p>
+</div>
+<div class="card" style="margin-top:16px"><h3>وردك اليومي</h3><p class="muted">اقرأ بالقدر الذي تستطيع المواظبة عليه. آخر سورة تقرأها يمكن حفظها على هذا الجهاز.</p><button class="btn secondary" onclick="navigate('prayer',document.querySelector('[data-page=prayer]'))">تسجيل صفحات الورد</button></div>
+</section>
+<section id="learn" class="page">
+<div class="section-head"><div><h2>التعلّم الإسلامي</h2><p class="muted">دروس قصيرة، مع توثيق الآيات والمصادر في كل درس.</p></div></div>
+<div class="card" style="margin-bottom:14px">
+  <h3>كيفاش نستعمل المكتبة؟</h3>
+  <p class="muted">المحتوى التالي تمهيدي ومبسّط. اعتمدنا على عناوين الكتب والأوصاف المنشورة، وربطنا الدروس بآيات قرآنية واضحة. ما ننسبوش شرحًا حرفيًا للدكتور رمزي ولا رقم صفحة من غير الرجوع إلى نسخة الكتاب نفسها.</p>
+</div>
+<div class="card" style="margin-bottom:14px">
+  <span class="pill">القرآن والتفسير</span>
+  <h3>1. طلب الهداية في سورة الفاتحة</h3>
+  <p>في كل ركعة نقرأ: ﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾. المسلم يطلب من الله الهداية، ويسأله أن يوفّقه لمعرفة الحق والعمل به والثبات عليه.</p>
+  <p><b>تطبيق اليوم:</b> قبل ما تبدأ نهارك، ادعُ الله أن يسهّل عليك فعل الخير، وحاول تختار عملًا صالحًا واحدًا وتداوم عليه.</p>
+  <p class="muted"><b>المصدر القرآني:</b> سورة الفاتحة، الآية 6. <b>مرجع للقراءة:</b> د. رمزي بن عبد المجيد الفقير، <i>الجزء الأول من البحر المتوسط في تفسير القرآن المبسط</i>؛ وصف الكتاب يذكر تفسير سورة الفاتحة. <a href="https://www.noor-book.com/كتاب-الجزء-الأول-من-البحر-المتوسط-في-تفسير-القرآن-المبسط-للدكتور-رمزي-الفقير-pdf" target="_blank" rel="noopener">بيانات الكتاب</a>.</p>
+</div>
+<div class="card" style="margin-bottom:14px">
+  <span class="pill">وصايا وأخلاق</span>
+  <h3>2. وصايا لقمان لابنه</h3>
+  <p>سورة لقمان تعرض وصايا مهمّة، منها شكر الله، الإحسان إلى الوالدين، إقامة الصلاة، الأمر بالمعروف، الصبر، والتواضع في التعامل مع الناس.</p>
+  <p><b>تطبيق اليوم:</b> اختار وصية واحدة من الآيات وطبّقها في موقف واقعي، مثل مساعدة والديك أو التحدّث بتواضع.</p>
+  <p class="muted"><b>المصدر القرآني:</b> سورة لقمان، الآيات 12–19. <b>مرجع للقراءة:</b> د. رمزي بن عبد المجيد الفقير، <i>البحر المتوسط في تفسير القرآن المبسط – سورة لقمان</i>. <a href="https://www.noor-book.com/كتاب-البحر-المتوسط-في-تفسير-القرآن-المبسط-سورة-لقمان-للدكتور-رمزي-الفقير-pdf" target="_blank" rel="noopener">بيانات الكتاب</a>.</p>
+</div>
+<div class="card" style="margin-bottom:14px">
+  <span class="pill">التعامل والأخوّة</span>
+  <h3>3. الكلمة الطيبة وحسن المعاملة</h3>
+  <p>الإسلام يوجّه المسلم إلى اختيار الكلام الحسن، والابتعاد عن السخرية والاحتقار وسوء الظن. حسن المعاملة يظهر في الكلام والتصرفات اليومية.</p>
+  <p><b>تطبيق اليوم:</b> تجنّب السخرية من شخص، وإذا اختلفت مع أحد فعبّر عن رأيك باحترام.</p>
+  <p class="muted"><b>المصدر القرآني:</b> سورة الحجرات، الآيات 11–12؛ وسورة الإسراء، الآية 53. <b>مرجع مرتبط بموضوع الدرس:</b> د. رمزي بن عبد المجيد الفقير، <i>الأربعون حديثًا الدالة على الألفة والتودد والإخاء</i>. هذا الدرس تلخيص عام للآيات وليس نقلًا من الكتاب. <a href="https://www.noor-book.com/" target="_blank" rel="noopener">فهرس كتب المؤلف</a>.</p>
+</div>
+<div class="card" style="margin-bottom:14px">
+  <span class="pill">الأسرة والتعاون</span>
+  <h3>4. التعاون داخل الأسرة والمجتمع</h3>
+  <p>التعاون يكون على الخير والنفع، موش على الظلم أو الأذى. ويبدأ من الأعمال البسيطة: المساعدة، تحمّل المسؤولية، والوفاء بالحقوق.</p>
+  <p><b>تطبيق اليوم:</b> ساهم في مسؤولية منزلية أو ساعد شخصًا في حاجة من غير انتظار مقابل.</p>
+  <p class="muted"><b>المصدر القرآني:</b> سورة المائدة، الآية 2. <b>مرجع للقراءة:</b> د. رمزي بن عبد المجيد الفقير، <i>دبلوم القيادة الأسرية والتعاون الاجتماعي</i>؛ المتاح من وصف الكتاب يربطه بموضوع التعاون الاجتماعي. <a href="https://www.noor-book.com/كتاب-دبلوم-القيادة-الأسرية-والتعاون-الاجتماعي-د-رمزي-الفقير-pdf" target="_blank" rel="noopener">بيانات الكتاب</a>.</p>
+</div>
+<div class="card">
+  <h3>مصادر المكتبة</h3>
+  <ul class="muted" style="line-height:2">
+    <li>د. رمزي بن عبد المجيد الفقير — <i>الجزء الأول من البحر المتوسط في تفسير القرآن المبسط</i>.</li>
+    <li>د. رمزي بن عبد المجيد الفقير — <i>البحر المتوسط في تفسير القرآن المبسط: سورة لقمان</i>.</li>
+    <li>د. رمزي بن عبد المجيد الفقير — <i>الأربعون حديثًا الدالة على الألفة والتودد والإخاء</i>.</li>
+    <li>د. رمزي بن عبد المجيد الفقير — <i>دبلوم القيادة الأسرية والتعاون الاجتماعي</i>.</li>
+    <li>د. رمزي بن عبد المجيد الفقير — <i>إعداد الكوادر المجتمعية في الإرشاد الإيجابي</i>.</li>
+  </ul>
+  <p class="muted" style="font-size:12px">تنبيه: لا تتوفر داخل التطبيق حاليًا نسخ كاملة موثّقة من هذه الكتب، لذلك لا توجد أرقام صفحات. أضف ملفات الكتب الأصلية لإعداد دروس دقيقة مع أرقام الصفحات.</p>
+</div>
+</section>
+<section id="profile" class="page">
+<div class="section-head"><div><h2>إعداداتك</h2><p class="muted">عدّل المعلومات التي تساعد على تخصيص يومك.</p></div></div>
+<div class="card"><div class="field"><label>الاسم</label><input id="profileName"></div><div class="field"><label>وقت الاستيقاظ</label><input id="wakeTime" type="time" value="07:00"></div><div class="field"><label>هدفك اليومي</label><select id="goal"><option>المحافظة على الصلاة</option><option>قراءة القرآن بانتظام</option><option>تعلّم أساسيات الإسلام</option><option>تنظيم يومي والعبادات</option></select></div><button class="btn primary" onclick="saveProfile()">حفظ التغييرات</button></div>
+<div class="card" style="margin-top:16px"><h3>إشعارات المتصفح</h3><p class="muted">يظهر التنبيه إذا كان التطبيق مفتوحاً عند بدء التذكير. التنبيهات عند إغلاق التطبيق تتطلب خدمة دفع خلفية غير مفعّلة في هذه النسخة.</p><button id="notifyReminderButton" class="btn secondary" onclick="enableReminderNotifications()">تفعيل إشعارات المتصفح</button></div>
+</section>
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let user=null, tasks=[], prayers=[false,false,false,false,false], pages=0;
+const REMINDER_TIMEZONE='Africa/Tunis', REMINDER_DAY_MS=24*60*60*1000;
+let reminderStore={reminders:[],notificationsEnabled:false,lastNotifiedId:null}, activeReminder=null, selectedArchivedReminderId=null, reminderTimer=null;
+const prayerNames=['الفجر','الظهر','العصر','المغرب','العشاء'];
+function showAuth(which){$('loginView').style.display=which==='login'?'block':'none';$('signupView').style.display=which==='signup'?'block':'none'}
+function getUsers(){try{return JSON.parse(localStorage.getItem('rashad_users')||'{}')}catch(e){return {}}}
+function login(){const email=$('loginEmail').value.trim().toLowerCase(),pass=$('loginPass').value;const u=getUsers()[email];if(!u||u.pass!==pass){toast('المعلومات غير صحيحة أو الحساب غير موجود.');return}start(u,email)}
+function signup(){const name=$('signupName').value.trim(),email=$('signupEmail').value.trim().toLowerCase(),pass=$('signupPass').value;if(!name||!email||pass.length<6){toast('أكمل البيانات، وكلمة المرور 6 أحرف على الأقل.');return}const users=getUsers();if(users[email]){toast('هذا البريد مسجّل من قبل.');return}const u={name,pass,email,goal:'المحافظة على الصلاة',wake:'07:00'};users[email]=u;localStorage.setItem('rashad_users',JSON.stringify(users));start(u,email)}
+function demoLogin(){start({name:'ضيف رَشَاد',email:'demo@rashad.app',goal:'المحافظة على الصلاة',wake:'07:00'},'demo@rashad.app')}
+function start(u,email){user={...u,email};localStorage.setItem('rashad_session',JSON.stringify(user));$('auth').style.display='none';$('app').style.display='block';$('userName').textContent=user.name;$('greeting').textContent='أهلاً، '+user.name+' 🌿';$('profileName').value=user.name;$('wakeTime').value=user.wake||'07:00';$('goal').value=user.goal||'المحافظة على الصلاة';loadData();syncDailyReminders();render();renderDailyReminder();renderReminderArchive();updateReminderNotificationButton();initQuran();$('today').textContent=new Intl.DateTimeFormat('ar-TN',{weekday:'long',day:'numeric',month:'long',timeZone:REMINDER_TIMEZONE}).format(new Date());scheduleReminderBoundary()}
+function logout(){if(reminderTimer)clearTimeout(reminderTimer);reminderTimer=null;localStorage.removeItem('rashad_session');$('app').style.display='none';$('auth').style.display='grid'}
+function navigate(page,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render();renderDailyReminder();renderReminderArchive()}
+function key(s){return 'rashad_'+user.email+'_'+s+'_'+new Date().toDateString()}
+function loadData(){try{tasks=JSON.parse(localStorage.getItem(key('tasks'))||'[]');prayers=JSON.parse(localStorage.getItem(key('prayers'))||'[false,false,false,false,false]');pages=Number(localStorage.getItem(key('pages'))||0)}catch(e){tasks=[];prayers=[false,false,false,false,false];pages=0}$('quranPages').value=pages}
+function persist(){localStorage.setItem(key('tasks'),JSON.stringify(tasks));localStorage.setItem(key('prayers'),JSON.stringify(prayers))}
+function addTask(e){e.preventDefault();const val=$('taskInput').value.trim();if(!val)return;tasks.push({text:val,done:false});$('taskInput').value='';persist();render();toast('تمت إضافة المهمة')}
+function toggleTask(i){tasks[i].done=!tasks[i].done;persist();render()}
+function removeTask(i){tasks.splice(i,1);persist();render()}
+function render(){if(!user)return;const done=tasks.filter(t=>t.done).length;$('taskMetric').textContent=done+'/'+tasks.length;$('taskProgress').style.width=(tasks.length?done/tasks.length*100:0)+'%';const pd=prayers.filter(Boolean).length;$('prayerMetric').textContent=pd+'/5';$('prayerProgress').style.width=pd*20+'%';$('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span style="flex:1">${escapeHtml(t.text)}</span><button class="link" onclick="removeTask(${i})">حذف</button></div>`).join(''):'<p class="muted">ما أضفت حتى مهمة. ابدأ بمهمة صغيرة.</p>';$('homeTasks').innerHTML=tasks.length?tasks.slice(0,4).map(t=>(t.done?'✓ ':'• ')+escapeHtml(t.text)).join('<br>'):'ما عندكش مهام بعد. أضف أول مهمة من قسم «مهامي».';$('prayerList').innerHTML=prayerNames.map((n,i)=>`<label class="prayer">${n}<input type="checkbox" ${prayers[i]?'checked':''} onchange="togglePrayer(${i})"></label>`).join('')}
+function togglePrayer(i){prayers[i]=!prayers[i];persist();render()}
+function savePages(){pages=Math.max(0,Number($('quranPages').value)||0);localStorage.setItem(key('pages'),pages);toast('تم حفظ وردك')}
+function saveProfile(){const users=getUsers();user.name=$('profileName').value.trim()||user.name;user.wake=$('wakeTime').value;user.goal=$('goal').value;if(users[user.email]){users[user.email]={...users[user.email],...user};localStorage.setItem('rashad_users',JSON.stringify(users))}localStorage.setItem('rashad_session',JSON.stringify(user));$('userName').textContent=user.name;$('greeting').textContent='أهلاً، '+user.name+' 🌿';toast('تم حفظ الإعدادات')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
+
+const dailyReminderContent=[
+  {content:'باب التوبة مفتوح، فجدّد نيتك وارجع إلى الله كلما أخطأت.',verse:'وَاللَّهُ يُرِيدُ أَنْ يَتُوبَ عَلَيْكُمْ',surah:'النساء',verseNumber:27,explanation:'تذكّر الآية أن الله يدعو عباده إلى التوبة، فلا ينبغي للمؤمن أن ييأس من رحمته.',hadith:'إن الله عز وجل يبسط يده بالليل ليتوب مسيء النهار، ويبسط يده بالنهار ليتوب مسيء الليل، حتى تطلع الشمس من مغربها.',source:'صحيح مسلم، كتاب التوبة، حديث 2759.',hadithSource:'صحيح مسلم، كتاب التوبة، حديث 2759.',practicalAction:'استغفر الله بصدق، وأصلح اليوم خطأً تستطيع إصلاحه.',lessonRecommendation:'درس قصير مقترح: شروط التوبة الصادقة ومعنى الرجوع إلى الله.'},
+  {content:'اجعل كلامك طيباً، واختر الصمت حين لا يكون في الكلام خير.',verse:'مَا يَلْفِظُ مِنْ قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ',surah:'ق',verseNumber:18,explanation:'تذكّر الآية أن الأقوال محفوظة؛ فالكلمة مسؤولية، والكلام الحسن من حسن العمل.',hadith:'من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت.',source:'القرآن الكريم: سورة ق، الآية 18. الحديث: صحيح البخاري، كتاب الأدب، حديث 6018؛ وصحيح مسلم، كتاب الإيمان، حديث 47.',hadithSource:'صحيح البخاري، كتاب الأدب، حديث 6018؛ وصحيح مسلم، كتاب الإيمان، حديث 47.',practicalAction:'قل لشخص كلمة طيبة، وامتنع عن تعليق قد يؤذيه.',lessonRecommendation:'درس قصير مقترح: حفظ اللسان وأثر الكلمة الطيبة في العلاقات.'},
+  {content:'تعاون على الخير، واجعل مساعدتك للآخرين خالصة نافعة.',verse:'وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ',surah:'المائدة',verseNumber:2,explanation:'توجّه الآية إلى التعاون على الطاعة والنفع، وتحذّر من المشاركة في الإثم والاعتداء.',hadith:'والله في عون العبد ما كان العبد في عون أخيه.',source:'القرآن الكريم: سورة المائدة، الآية 2. الحديث: صحيح مسلم، كتاب الذكر والدعاء والتوبة والاستغفار، حديث 2699.',hadithSource:'صحيح مسلم، كتاب الذكر والدعاء والتوبة والاستغفار، حديث 2699.',practicalAction:'قدّم اليوم مساعدة عملية لشخص في أسرتك أو مجتمعك.',lessonRecommendation:'درس قصير مقترح: صور التعاون على البر في البيت والعمل والمجتمع.'},
+  {content:'تذكّر أخوّة المؤمنين، واسعَ إلى الإصلاح إذا وقع خلاف.',verse:'إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ',surah:'الحجرات',verseNumber:10,explanation:'تدعو الآية إلى حفظ الأخوّة والسعي في الإصلاح بين الناس عند الخصام.',hadith:'لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه.',source:'القرآن الكريم: سورة الحجرات، الآية 10. الحديث: صحيح البخاري، كتاب الإيمان، حديث 13؛ وصحيح مسلم، كتاب الإيمان، حديث 45.',hadithSource:'صحيح البخاري، كتاب الإيمان، حديث 13؛ وصحيح مسلم، كتاب الإيمان، حديث 45.',practicalAction:'ابدأ بالسلام أو بكلمة إصلاح مع شخص بينك وبينه جفاء.',lessonRecommendation:'درس قصير مقترح: الإصلاح بين الناس وحقوق الأخوّة.'},
+  {content:'اختر التواضع في مشيك وتعاملك، ولا تحتقر أحداً.',verse:'وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا',surah:'لقمان',verseNumber:18,explanation:'تنهى وصية لقمان عن التكبر والإعراض عن الناس، وتوجّه إلى التواضع وحسن الخلق.',hadith:'وما تواضع أحد لله إلا رفعه الله.',source:'القرآن الكريم: سورة لقمان، الآية 18. الحديث: صحيح مسلم، كتاب البر والصلة والآداب، حديث 2588.',hadithSource:'صحيح مسلم، كتاب البر والصلة والآداب، حديث 2588.',practicalAction:'استمع اليوم إلى رأي شخص دون مقاطعته أو التقليل منه.',lessonRecommendation:'درس قصير مقترح: وصايا لقمان في التواضع وحسن التعامل.'}
+];
+function tunisianParts(timestamp){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:REMINDER_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(timestamp));return Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]))}
+function addCalendarDays(dateParts,days){const d=new Date(Date.UTC(dateParts.year,dateParts.month-1,dateParts.day+days));return {year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate()}}
+function tunisianFiveAm(dateParts){const desired=Date.UTC(dateParts.year,dateParts.month-1,dateParts.day,5);let guess=desired;for(let i=0;i<4;i++){const wall=tunisianParts(guess),wallAsUtc=Date.UTC(wall.year,wall.month-1,wall.day,wall.hour,wall.minute,wall.second);guess=desired-(wallAsUtc-guess)}return guess}
+function currentReminderWindow(now=Date.now()){let date=tunisianParts(now),startAt=tunisianFiveAm(date);if(now<startAt){date=addCalendarDays(date,-1);startAt=tunisianFiveAm(date)}return {date,startAt,endAt:startAt+REMINDER_DAY_MS}}
+function makeReminder(startAt){const content=dailyReminderContent[Math.floor(startAt/REMINDER_DAY_MS)%dailyReminderContent.length];return {id:'rashad-daily-'+startAt,...content,source:content.hadithSource,verseText:content.verse,startAt,endAt:startAt+REMINDER_DAY_MS,isRead:false}}
+function reminderStorageKey(){return 'rashad_'+encodeURIComponent(user.email)+'_daily_reminders'}
+function persistReminderStore(){localStorage.setItem(reminderStorageKey(),JSON.stringify(reminderStore))}
+function syncDailyReminders(){
+  const raw=localStorage.getItem(reminderStorageKey());
+  reminderStore=raw?JSON.parse(raw):{reminders:[],notificationsEnabled:false,lastNotifiedId:null};
+  if(!Array.isArray(reminderStore.reminders))throw new Error('بيانات أرشيف التذكيرات غير صالحة.');
+  reminderStore.reminders=[...new Map(reminderStore.reminders.map(item=>[item.id,item])).values()];
+  const window=currentReminderWindow(), known=new Set(reminderStore.reminders.map(item=>item.id));
+  const insertIfMissing=start=>{const item=makeReminder(start);if(!known.has(item.id)){reminderStore.reminders.push(item);known.add(item.id)}};
+  if(reminderStore.reminders.length){
+    let cursor=Math.max(...reminderStore.reminders.map(item=>Number(item.startAt)).filter(Number.isFinite));
+    if(Number.isFinite(cursor)&&cursor<window.startAt){
+      while(cursor<window.startAt){const nextDate=addCalendarDays(tunisianParts(cursor),1);cursor=tunisianFiveAm(nextDate);if(cursor<=window.startAt)insertIfMissing(cursor)}
+    }
+  }
+  insertIfMissing(window.startAt);
+  reminderStore.reminders.sort((a,b)=>a.startAt-b.startAt);
+  activeReminder=reminderStore.reminders.find(item=>item.id==='rashad-daily-'+window.startAt);
+  persistReminderStore();
+}
+function formatReminderDate(timestamp){return new Intl.DateTimeFormat('ar-TN',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:REMINDER_TIMEZONE}).format(new Date(timestamp))}
+function reminderContentHtml(item){return `<p class="muted" style="text-align:center;color:var(--gold2)">${escapeHtml(item.content)}</p><p class="reminder-verse">﴿${escapeHtml(item.verse)}﴾</p><p class="muted" style="text-align:center">المصدر القرآني: سورة ${escapeHtml(item.surah)}، الآية ${item.verseNumber}</p><div class="reminder-block"><b>المعنى المبسّط:</b> ${escapeHtml(item.explanation)}</div><div class="reminder-block"><b>حديث نبوي:</b> ${escapeHtml(item.hadith)}<br><span class="muted"><b>المصدر:</b> ${escapeHtml(item.source)}</span></div><div class="reminder-block"><b>درس مقترح:</b> ${escapeHtml(item.lessonRecommendation)}</div><div class="reminder-block"><b>تطبيق عملي:</b> ${escapeHtml(item.practicalAction)}</div>`}
+function renderDailyReminder(){if(!activeReminder||!$('dailyReminderCard'))return;$('dailyReminderCard').innerHTML=`<div class="reminder-meta"><h3>تذكير اليوم</h3><span class="pill">${formatReminderDate(activeReminder.startAt)} · Africa/Tunis</span></div>${reminderContentHtml(activeReminder)}<div class="reminder-meta" style="margin-top:16px"><span class="muted">${activeReminder.isRead?'تم تسجيل القراءة':'لم تُسجّل القراءة بعد'}</span><button class="btn ${activeReminder.isRead?'secondary':'primary'}" style="width:auto;margin:0" onclick="markActiveReminderRead()" ${activeReminder.isRead?'disabled':''}>${activeReminder.isRead?'تمّت القراءة ✓':'تمّت القراءة'}</button></div>`}
+function renderReminderArchive(){const list=$('reminderArchiveList'),detail=$('archivedReminderDetail');if(!list||!detail||!user)return;const expired=reminderStore.reminders.filter(item=>item.id!==activeReminder?.id&&item.endAt<=Date.now()).sort((a,b)=>b.startAt-a.startAt);list.innerHTML=expired.length?expired.map(item=>`<div class="archive-item"><div><b>${formatReminderDate(item.startAt)}</b><div class="muted">${item.isRead?'مقروء':'غير مقروء'} · سورة ${escapeHtml(item.surah)}، الآية ${item.verseNumber}</div></div><div><button class="btn secondary" onclick="openArchivedReminder('${item.id}')">فتح التذكير</button> <button class="btn secondary" onclick="toggleArchivedReminderRead('${item.id}')">${item.isRead?'تحديد كغير مقروء':'تحديد كمقروء'}</button></div></div>`).join(''):'<p class="muted">لا توجد تذكيرات سابقة في الأرشيف بعد. ستظهر التذكيرات هنا بعد انتهاء فترتها.</p>';const selected=expired.find(item=>item.id===selectedArchivedReminderId);if(!selected){detail.style.display='none';detail.innerHTML='';return}detail.style.display='block';detail.innerHTML=`<div class="reminder-meta"><h3>تذكير ${formatReminderDate(selected.startAt)}</h3><span class="pill">${selected.isRead?'مقروء':'غير مقروء'}</span></div>${reminderContentHtml(selected)}<p class="muted">فترة التذكير: ${formatReminderDate(selected.startAt)} – ${formatReminderDate(selected.endAt)}</p>`}
+function updateReminderReadStatus(id,isRead){const item=reminderStore.reminders.find(entry=>entry.id===id);if(!item)return;item.isRead=isRead;persistReminderStore();renderDailyReminder();renderReminderArchive()}
+function markActiveReminderRead(){if(activeReminder&&!activeReminder.isRead)updateReminderReadStatus(activeReminder.id,true)}
+function openArchivedReminder(id){selectedArchivedReminderId=id;renderReminderArchive()}
+function toggleArchivedReminderRead(id){const item=reminderStore.reminders.find(entry=>entry.id===id);if(item)updateReminderReadStatus(id,!item.isRead)}
+function scheduleReminderBoundary(){if(reminderTimer)clearTimeout(reminderTimer);if(!user||!activeReminder)return;const delay=Math.max(1000,activeReminder.endAt-Date.now()+25);reminderTimer=setTimeout(()=>{if(!user)return;const previousId=activeReminder?.id;syncDailyReminders();renderDailyReminder();renderReminderArchive();if(activeReminder?.id!==previousId)notifyForActiveReminder();scheduleReminderBoundary()},delay)}
+function refreshReminderSchedule(){if(!user)return;const previousId=activeReminder?.id;syncDailyReminders();renderDailyReminder();renderReminderArchive();if(activeReminder?.id!==previousId)notifyForActiveReminder();scheduleReminderBoundary()}
+async function enableReminderNotifications(){if(!('Notification' in window)){toast('هذا المتصفح لا يدعم إشعارات الويب.');return}const permission=await Notification.requestPermission();if(permission!=='granted'){toast('لم يتم السماح بإشعارات المتصفح.');return}reminderStore.notificationsEnabled=true;persistReminderStore();updateReminderNotificationButton();toast('تم تفعيل الإشعارات عند بدء التذكير والتطبيق مفتوح.')}
+function updateReminderNotificationButton(){const button=$('notifyReminderButton');if(!button)return;button.disabled=!('Notification' in window)||Notification.permission==='denied';button.textContent=reminderStore.notificationsEnabled&&('Notification' in window)&&Notification.permission==='granted'?'إشعارات المتصفح مفعّلة':'تفعيل إشعارات المتصفح'}
+function notifyForActiveReminder(){if(!reminderStore.notificationsEnabled||!activeReminder||!('Notification' in window)||Notification.permission!=='granted'||reminderStore.lastNotifiedId===activeReminder.id)return;reminderStore.lastNotifiedId=activeReminder.id;persistReminderStore();const notificationOptions={body:`سورة ${activeReminder.surah}، الآية ${activeReminder.verseNumber}`,tag:activeReminder.id};if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(registration=>registration.showNotification('تذكير اليوم في رَشَاد',notificationOptions)).catch(()=>toast('تعذّر عرض إشعار المتصفح.'));else new Notification('تذكير اليوم في رَشَاد',notificationOptions)}
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>toast('تعذّر تسجيل خدمة التطبيق دون اتصال.'));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshReminderSchedule()});
+window.addEventListener('focus',refreshReminderSchedule);
+window.addEventListener('pageshow',refreshReminderSchedule);
+
+let currentSurah = 1;
+let currentMushafPage = 1;
+async function initQuran(){
+  const select=$('surahSelect');
+  try{
+    const res=await fetch('https://api.alquran.cloud/v1/surah');
+    if(!res.ok) throw new Error('network');
+    const json=await res.json();
+    select.innerHTML=json.data.map(s=>`<option value="${s.number}">${s.number}. ${escapeHtml(s.name)} — ${escapeHtml(s.englishName)}</option>`).join('');
+    const savedPage=Number(localStorage.getItem('rashad_quran_page')||0);
+    if(savedPage>=1&&savedPage<=604){ await loadMushafPage(savedPage); }
+    else{
+      const saved=Number(localStorage.getItem('rashad_quran_surah')||1);
+      currentSurah=saved>=1&&saved<=114?saved:1;
+      select.value=String(currentSurah);
+      await loadSurah(currentSurah);
+    }
+  }catch(e){
+    select.innerHTML='<option value="">تعذّر تحميل الفهرس</option>';
+    $('quranStatus').textContent='تحقّق من اتصال الإنترنت ثم أعد فتح صفحة القرآن.';
+  }
+}
+async function loadSurah(n){
+  if(!n)return;
+  currentSurah=Number(n);
+  const sourceUrl=`https://surahquran.com/${currentSurah}.html`;
+  const frame=$('surahQuranFrame');
+  if(frame) frame.src=sourceUrl;
+  const sourceLink=$('openSurahSource');
+  if(sourceLink) sourceLink.href=sourceUrl;
+  if($('quranText')) $('quranText').style.display='none';
+  if(frame) frame.style.display='block';
+  $('quranStatus').textContent=`السورة رقم ${currentSurah} — القراءة من موقع سورة قرآن`;
+  $('savedQuran').textContent='الموضع المحفوظ: السورة '+(localStorage.getItem('rashad_quran_surah')||'1');
+  try{
+    const res=await fetch(`https://api.alquran.cloud/v1/surah/${currentSurah}`);
+    if(res.ok){
+      const json=await res.json(), s=json.data;
+      $('quranStatus').textContent=`${s.name} · ${s.englishName} · ${s.numberOfAyahs} آية — القراءة من موقع سورة قرآن`;
+    }
+  }catch(e){}
+}
+async function loadMushafPage(pageNo){
+  const n=Math.min(604,Math.max(1,Number(pageNo)||1));
+  currentMushafPage=n;
+  $('mushafPage').value=String(n);
+  $('quranStatus').textContent='جاري تحميل صفحة المصحف...';
+  if($('surahQuranFrame')) $('surahQuranFrame').style.display='none';
+  if($('quranText')) $('quranText').style.display='block';
+  $('quranText').innerHTML='';
+  try{
+    const res=await fetch(`https://api.alquran.cloud/v1/page/${n}/quran-uthmani`);
+    if(!res.ok) throw new Error('network');
+    const json=await res.json(), ayahs=json.data.ayahs;
+    $('quranStatus').textContent=`صفحة ${n} · ${ayahs[0].surah.name} إلى ${ayahs[ayahs.length-1].surah.name}`;
+    $('quranText').innerHTML=ayahs.map(a=>`${escapeHtml(a.text)} <span style="color:var(--gold);font-size:17px">۞ ${a.numberInSurah}</span>`).join(' ');
+    currentSurah=ayahs[0].surah.number;
+    $('surahSelect').value=String(currentSurah);
+    const sourceLink=$('openSurahSource');
+    if(sourceLink) sourceLink.href=`https://surahquran.com/${currentSurah}.html`;
+  }catch(e){
+    $('quranStatus').textContent='ما نجّمش نحمل الصفحة. تأكد من الإنترنت وحاول مرة أخرى.';
+  }
+}
+function goMushafPage(){loadMushafPage($('mushafPage').value)}
+function changeMushafPage(delta){loadMushafPage(currentMushafPage+delta)}
+function changeSurah(delta){
+  const next=Math.min(114,Math.max(1,currentSurah+delta));
+  $('surahSelect').value=String(next);
+  localStorage.removeItem('rashad_quran_page');
+  loadSurah(next);
+}
+function saveQuranPosition(){
+  localStorage.setItem('rashad_quran_surah',String(currentSurah));
+  localStorage.setItem('rashad_quran_page',String(currentMushafPage));
+  $('savedQuran').textContent='تم حفظ موضع القراءة: صفحة '+currentMushafPage;
+  toast('تم حفظ موضع القراءة');
+}
+
+(function(){const s=localStorage.getItem('rashad_session');if(s){try{const u=JSON.parse(s);start(u,u.email)}catch(e){}}})();
+</script>
+</body></html>
